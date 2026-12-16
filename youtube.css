@@ -1,0 +1,67 @@
+/* Hide Shorts renderers even if YouTube builds them before assigning their URLs. */
+ytd-shorts,
+ytm-shorts,
+ytd-reel-video-renderer,
+ytm-reel-watch-renderer,
+ytd-reel-item-renderer,
+ytm-reel-item-renderer,
+ytm-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+.shortsLockupViewModelHost,
+ytd-reel-shelf-renderer,
+ytm-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+.big-shorts-singleton,
+ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+yt-tab-shape[tab-title="Shorts" i],
+[data-ylo-shorts-link],
+[data-ylo-shorts-control],
+a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"]),
+:is(ytd-rich-section-renderer, ytm-rich-section-renderer, grid-shelf-view-model, ytd-shelf-renderer):has(
+  ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer, ytm-reel-shelf-renderer,
+  ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, .shortsLockupViewModelHost
+) {
+  display: none !important;
+}
+
+/* Hide whole cards and menu entries as links and badges are inserted or reused. */
+:is(
+  ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer,
+  ytd-compact-video-renderer, ytd-playlist-video-renderer, ytd-playlist-panel-video-renderer,
+  ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer, ytd-notification-renderer,
+  ytm-compact-video-renderer, ytm-video-with-context-renderer, ytm-media-item,
+  ytm-playlist-video-renderer, ytm-playlist-panel-video-renderer, ytm-rich-item-renderer,
+  ytm-pivot-bar-item-renderer, yt-tab-shape, grid-shelf-view-model, .ytLockupViewModelWrapper,
+  yt-lockup-view-model, .ytp-videowall-still, .ytp-suggestion-link
+):is([data-ylo-shorts-link], :has(
+  [data-ylo-shorts-link], [overlay-style="SHORTS" i], [data-style="SHORTS" i],
+  a:is([href="/shorts"], [href^="/shorts/"], [href^="/shorts?"]),
+  ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2, .shortsLockupViewModelHost
+)) {
+  display: none !important;
+}
+
+/* Keep the first frame and player preview images hidden until dimensions are known. */
+video:not([data-ylo-landscape]),
+.html5-video-player:not(:has(video[data-ylo-landscape])) :is(
+  .ytp-cued-thumbnail-overlay-image, .ytp-tooltip-bg, .ytp-autonav-endscreen-upnext-thumbnail
+) {
+  visibility: hidden !important;
+}
+
+[data-ylo-playback-status] {
+  display: none;
+}
+
+#movie_player:has(video[data-ylo-non-landscape]) > [data-ylo-playback-status] {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  pointer-events: none;
+}
